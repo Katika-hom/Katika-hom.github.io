@@ -1,0 +1,593 @@
+* {
+  margin: 0; /* Прибирає зовнішні відступи */
+  padding: 0; /* Прибирає внутрішні відступи */
+  box-sizing: border-box; /* Padding і border входять у ширину */
+}
+
+body {
+  background-color: #0f1115;
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+  background-size: 40px 40px;
+
+  /*-------- Основний шрифт------ */
+  font-family: "Roboto", sans-serif;
+  color: #f5f5f5;
+  line-height: 1.8;
+}
+
+/* -----------КОНТЕЙНЕР-------------- */
+.container {
+  width: 90%;
+  max-width: 1300px;
+  margin: auto;
+}
+
+header {
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  border-bottom: 5px solid #ff9800;
+}
+
+/*------------- Банер ----------------*/
+#home {
+  position: relative;
+  height: 100vh; /* Встановлює висоту секції рівною 100% висоти вікна браузера */
+  overflow: hidden; /* Приховує частини елементів, які виходять за межі секції */
+  display: flex; /* Робить секцію flex-контейнером для зручного розташування дочірніх елементів */
+  justify-content: center; /* Вирівнює дочірні елементи по центру по горизонталі (головній осі) */
+  align-items: center; /* Вирівнює дочірні елементи по центру по вертикалі (поперечній осі) */
+}
+
+#home::before {
+  content: "";
+  position: absolute;
+  inset: 0; /* Розтягує псевдоелемент на всю ширину і висоту секції */
+  background-image: url("images/Skazany-na-smierc.jpg");
+  background-size: cover; /* Масштабує зображення так, щоб воно повністю заповнило секцію */
+  background-position: center;
+  background-repeat: no-repeat; /* Забороняє повторення зображення */
+  filter: blur(4px); /* Додає ефект розмиття фону */
+  transform: scale(
+    1.08
+  ); /* Трохи збільшує фон, щоб після розмиття не було білих країв */
+  z-index: -2; /* Розміщує фон позаду всього вмісту секції */
+}
+
+#home::after {
+  content: "";
+  position: absolute;
+  inset: 0; /* Розтягує псевдоелемент на всю ширину і висоту секції */
+  background: rgba(
+    0,
+    0,
+    0,
+    0.65
+  ); /* Створює напівпрозорий чорний шар поверх фонового зображення */
+  z-index: -1; /* Розміщує затемнення над фоновим зображенням, але позаду основного вмісту */
+}
+
+/* Стилі для блоку з текстом і кнопками поверх фонового зображення */
+.overlay {
+  text-align: center;
+  position: relative;
+  z-index: 1;
+  padding: 60px;
+  background: rgba(
+    0,
+    0,
+    0,
+    0.35
+  ); /* Додає напівпрозорий темний фон під текстом */
+  border-radius: 20px;
+  backdrop-filter: blur(
+    3px
+  ); /* Розмиває фон, який знаходиться позаду блоку, створюючи ефект "скляної" панелі */
+}
+
+.english {
+  display: block;
+  color: white;
+  font-size: 110px;
+  font-family: "Anton", sans-serif; /* Шрифт — без засічок */
+  letter-spacing: 5px;
+  margin-bottom: 20px;
+  text-shadow: 3px 3px 8px rgba(242, 102, 8, 0.8);
+}
+
+.ukrainian {
+  display: block;
+  color: #e50914;
+  font-size: 60px;
+  font-weight: bold;
+  margin-bottom: 40px;
+  text-shadow: 2px 2px 6px white;
+}
+
+.slogan {
+  color: white;
+  font-size: 28px;
+  font-style: italic;
+  margin-bottom: 45px;
+}
+
+/* -------КНОПКА------ */
+.watch-button {
+  display: inline-block; /* Розташовує пункти меню в один рядок */
+  padding: 18px 45px;
+  background: #ee561e;
+  color: white;
+  text-decoration: none;
+  border-radius: 40px;
+  font-size: 22px; /* Встановлює розмір */
+  transition: 0.3s;
+  box-shadow: 0 0 20px #f64c55;
+}
+
+/* ------- ЕФЕКТ ПРИ НАВЕДЕННІ НА КНОПКУ------ */
+.watch-button:hover {
+  transform: scale(1.08); /* Збільшує кнопку */
+  background: #b20710;
+  box-shadow: 0 0 35px #f3970e;
+}
+
+/* ---------Меню--------- */
+nav {
+  position: sticky;
+  top: 0;
+  z-index: 999;
+  background: #14181d;
+  box-shadow: 0 5px 20px rgba(0, 0, 0, 0.6);
+}
+
+/* --------СПИСОК МЕНЮ-------- */
+nav ul {
+  list-style: none;
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+nav li {
+  margin: 0 10px;
+}
+
+nav a {
+  display: block;
+  color: white;
+  text-decoration: none;
+  padding: 18px 20px;
+  transition: 0.3s; /* Робить зміну властивостей елемента плавною протягом 0,3 секунди */
+  font-size: 18px;
+}
+
+nav a:hover {
+  background: #ff9800;
+  color: black;
+  border-radius: 8px;
+}
+
+section {
+  margin: 70px 0;
+}
+
+/* -------Заголовки------ */
+h2 {
+  font-family: "Bebas Neue", sans-serif;
+  font-size: 55px;
+  color: #ff9800;
+  margin-bottom: 25px;
+  border-left: 8px solid #ff9800;
+  padding-left: 15px;
+}
+
+/* -------АБЗАЦИ-------- */
+p {
+  text-align: justify;
+  font-size: 20px;
+  margin-bottom: 20px;
+}
+
+/* -------Псевдоелемент.------ */
+p::first-letter {
+  font-size: 34px;
+  color: #ff9800;
+  font-weight: bold;
+}
+
+/* ----ЗОБРАЖЕННЯ У РОЗДІЛІ "ПРО СЕРІАЛ" -----*/
+#about img {
+  display: block; /* Робить картинку блочним елементом */
+  width: 80%; /* Ширина картинки */
+  max-width: 900px; /* Максимальна ширина */
+  margin: 35px auto; /* Центрує картинку */
+  border-radius: 20px; /* Заокруглення кутів */
+  box-shadow: 0 0 30px rgba(255, 152, 0, 0.4); /* Світіння */
+  transition: 0.4s;
+}
+
+#about img:hover {
+  transform: scale(1.03); /* Збільшує фото */
+  box-shadow: 0 0 45px rgba(255, 152, 0, 0.8);
+}
+
+/* ------ТАБЛИЦЯ ГЕРОЇВ------ */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 30px;
+  background-color: #1b1f27;
+  box-shadow: 0 0 20px rgba(0, 0, 0, 0.6);
+}
+
+/*--------- КОМІРКИ ТАБЛИЦІ------- */
+th,
+td {
+  border: 1px solid #444;
+  padding: 18px;
+  text-align: center;
+}
+
+td {
+  font-size: 20px;
+}
+
+/* ---------- ЗАГОЛОВКИ ТАБЛИЦІ--------- */
+table th {
+  background: #830309;
+  color: white;
+  font-size: 30px;
+  transition: all 0.35s ease;
+}
+
+/*-----Світиться при наведення на заголовок ------*/
+table th:hover {
+  background: #ff9800;
+  box-shadow:
+    0 0 12px #ff9800,
+    0 0 25px #ff9800,
+    0 0 40px #ff9800;
+  transform: scale(1.03);
+}
+
+/* ----------- ПАРНІ РЯДКИ ТАБЛИЦІ--------- */
+tr:nth-child(even) {
+  background-color: #242933;
+}
+
+/*---------ЕФЕКТ ПРИ НАВЕДЕННІ НА РЯДОК-------- */
+tr:hover {
+  background-color: #323844;
+}
+
+/* ----------ФОТОГРАФІЇ ГЕРОЇВ--------- */
+table img {
+  width: 140px;
+  height: 180px;
+  object-fit: cover;
+  border-radius: 15px;
+  transition: 0.4s;
+  box-shadow: 0 0 15px black;
+}
+
+/* ------------СВІТІННЯ ФОТОГРАФІЙ ПРИ НАВЕДЕННІ---------- */
+table img:hover {
+  transform: scale(1.1);
+  box-shadow: 0 0 35px #ff9800;
+}
+
+/* -----------СПИСОК СЕЗОНІВ--------- */
+#seasons ul {
+  list-style: none;
+}
+
+/* ------ЕЛЕМЕНТИ СПИСКУ----- */
+#seasons li {
+  background-color: #1f242d;
+  margin: 15px 0;
+  padding: 18px;
+  border-left: 6px solid #ff9800;
+  border-radius: 12px;
+  transition: 0.4s;
+  font-size: 20px;
+}
+
+/* ------ЕФЕКТ ПРИ НАВЕДЕННІ НА СЕЗОН----- */
+#seasons li:hover {
+  transform: translateX(15px);
+  background-color: #323844;
+}
+
+/* -------ГАЛОЧКА ПЕРЕД СПИСКОМ----- */
+#seasons li::before {
+  content: "✔ ";
+  color: #ff9800;
+  font-weight: bold;
+}
+
+/* -------БЛОКИ ЦІКАВИХ ФАКТІВ------- */
+.fact-box {
+  background: linear-gradient(to right, #20242d, #171a20);
+  margin-top: 25px;
+  padding: 25px;
+  border-radius: 18px;
+  box-shadow: 0 0 20px rgba(0, 0, 0, 0.5);
+  transition: 0.4s;
+}
+
+/* -------ЕФЕКТ ПРИ НАВЕДЕННІ НА ФАКТ------ */
+.fact-box:hover {
+  transform: translateY(-10px);
+  box-shadow: 0 0 30px rgba(255, 152, 0, 0.5);
+}
+
+/* --------ЗАГОЛОВКИ ФАКТІВ-------- */
+.fact-box h3 {
+  color: #ff9800;
+  margin-bottom: 15px;
+  font-size: 28px;
+}
+
+/* --------ТЕКСТ ВСЕРЕДИНІ ФАКТІВ-------- */
+.fact-box p {
+  margin-bottom: 0;
+}
+
+/* --------ВІДЕО------- */
+.video-box {
+  text-align: center; /* Вирівнює відео по центру */
+}
+
+.video-box iframe {
+  width: 90%; /* Ширина відео */
+  max-width: 900px; /* Максимальна ширина */
+  height: 500px; /* Висота */
+  border: 5px solid #ff9800;
+  border-radius: 20px;
+  box-shadow: 0 0 30px rgba(255, 152, 0, 0.4);
+}
+
+.video-box p {
+  margin-top: 20px;
+  font-size: 18px;
+  font-style: italic;
+  color: #cccccc;
+  text-align: center;
+}
+
+/* --------ГАЛЕРЕЯ------- */
+.gallery {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 30px;
+}
+
+/* --------КАРТКА ФОТО-------- */
+.photo-box {
+  width: 300px;
+  background-color: #1b1f27;
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: 0 0 20px rgba(0, 0, 0, 0.5);
+  transition: 0.4s;
+}
+
+.photo-box img {
+  width: 100%;
+  height: 350px;
+  object-fit: cover;
+  transition: 0.4s;
+}
+
+.photo-box p {
+  padding: 15px;
+  text-align: center;
+  font-style: italic;
+  font-size: 17px;
+  color: #dddddd;
+}
+
+/* --------ЕФЕКТ НАВЕДЕННЯ НА ФОТО-------- */
+.photo-box:hover {
+  transform: translateY(
+    -10px
+  ); /* При наведенні картка плавно піднімається на 10 пікселів вгору */
+  box-shadow: 0 0 30px #ff9800;
+}
+
+.photo-box:hover img {
+  transform: scale(
+    1.08
+  ); /* При наведенні курсора на контейнер .photo-box зображення збільшується на 8% */
+}
+
+/* ---------КНОПКИ СОЦМЕРЕЖ------- */
+.social-buttons {
+  display: flex;
+  justify-content: center; /* Вирівнює всі елементи по центру */
+  flex-wrap: wrap;
+  gap: 20px;
+}
+
+.social-buttons a {
+  text-decoration: none;
+  color: white;
+  padding: 15px 25px;
+  border-radius: 50px;
+  font-size: 20px;
+  transition: 0.4s;
+}
+
+/*----- Viber--- */
+.social-buttons a:nth-child(1) {
+  background: #7360f2;
+}
+
+/*---- Telegram---- */
+.social-buttons a:nth-child(2) {
+  background: #27a7e7;
+}
+
+/*---- Facebook--- */
+.social-buttons a:nth-child(3) {
+  background: #1877f2;
+}
+
+/*---- Instagram--- */
+.social-buttons a:nth-child(4) {
+  /* псевдоклас, який вибирає четвертий дочірній елемент. */
+  background: linear-gradient(45deg, #f9ce34, #ee2a7b, #6228d7);
+}
+
+/* ---------ЕФЕКТ НАВЕДЕННЯ-------- */
+.social-buttons a:hover {
+  transform: scale(1.1);
+  box-shadow: 0 0 20px white;
+}
+
+/* --------КОНТАКТИ------- */
+#contacts {
+  text-align: center;
+  background: #1b1f27;
+  padding: 35px;
+  border-radius: 20px;
+  box-shadow: 0 0 20px rgba(0, 0, 0, 0.6);
+}
+
+#contacts h2 {
+  border-left: none;
+  padding-left: 0;
+}
+
+#contacts p {
+  text-align: center;
+  margin-bottom: 15px;
+}
+
+/* Посилання */
+.glow-link {
+  color: white;
+  text-decoration: none;
+  font-weight: bold;
+  transition: all 0.3s ease;
+}
+
+/* Ефект при наведенні */
+.glow-link:hover {
+  color: #ff9800;
+  text-shadow:
+    0 0 10px #ff9800,
+    0 0 20px #ff9800,
+    0 0 35px #ff9800;
+  transform: scale(1.05);
+}
+
+/* -------FOOTER------ */
+footer {
+  margin-top: 60px;
+  background: #111111;
+  padding: 30px;
+  text-align: center;
+  border-top: 4px solid #ff9800;
+}
+
+footer p {
+  text-align: center;
+  margin: 0;
+  color: #aaaaaa;
+}
+
+footer p:hover {
+  color: #ff9800;
+  letter-spacing: 3px; /* Букви трохи розсуваються */
+  text-shadow:
+    0 0 10px #ff9800,
+    0 0 20px #ff9800,
+    0 0 40px #ff9800,
+    0 0 60px #ff9800;
+  transform: scale(1.1);
+}
+
+/* ---------КНОПКА "ВГОРУ"------- */
+.back-to-top {
+  position: fixed;
+  right: 30px;
+  bottom: 30px;
+  width: 70px;
+  height: 70px;
+  border-radius: 50%;
+  background: linear-gradient(45deg, #ff9800, #ff3d00);
+  color: white;
+  text-decoration: none;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 35px;
+  box-shadow: 0 0 25px rgba(255, 152, 0, 0.6);
+  transition: 0.5s;
+}
+
+/* --------НАВЕДЕННЯ НА КНОПКУ------ */
+.back-to-top:hover {
+  transform: rotate(360deg) scale(1.2);
+  box-shadow: 0 0 40px #ffffff;
+}
+
+/* ---------МЕДІАЗАПИТ--------- */
+@media (max-width: 768px) {
+  header {
+    height: 80vh;
+  }
+
+  .english {
+    font-size: 60px;
+  }
+
+  .ukrainian {
+    font-size: 35px;
+  }
+
+  h2 {
+    font-size: 40px;
+  }
+
+  nav ul {
+    flex-direction: column;
+  }
+  nav li {
+    display: block; /* Меню стане вертикальним */
+  }
+
+  table {
+    width: 100%;
+  }
+
+  table img {
+    width: 90px;
+    height: 120px;
+  }
+
+  .photo-box {
+    width: 100%;
+  }
+
+  .video-box iframe {
+    height: 250px;
+  }
+
+  .social-buttons {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .back-to-top {
+    width: 55px;
+    height: 55px;
+    font-size: 25px;
+  }
+}
