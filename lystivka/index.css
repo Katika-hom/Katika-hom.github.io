@@ -1,0 +1,290 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: "Poppins", sans-serif;
+  color: #ffffff;
+  line-height: 1.8;
+
+  background: linear-gradient(160deg, #0f172a, #312e81, #7c3aed, #ec4899);
+
+  background-attachment: fixed;
+}
+
+/* ПЛАВНА ПРОКРУТКА */
+
+html {
+  scroll-behavior: smooth;
+}
+
+header {
+  text-align: center;
+  padding: 80px 20px;
+  background: linear-gradient(135deg, #ff4da6, #8f6bff, #5ecbff);
+  background-size: 300% 300%;
+  animation: gradientMove 12s infinite;
+  box-shadow: 0 0 35px rgba(255, 255, 255, 0.35);
+}
+
+/* АНІМАЦІЯ ГРАДІЄНТА */
+
+@keyframes gradientMove {
+  0% {
+    background-position: left;
+  }
+  50% {
+    background-position: right;
+  }
+  100% {
+    background-position: left;
+  }
+}
+
+/* ГОЛОВНИЙ ЗАГОЛОВОК */
+
+h1 {
+  font-family: "Great Vibes", cursive;
+  font-size: 90px;
+  color: #fff;
+  text-shadow:
+    0 0 10px white,
+    0 0 20px #ffd700,
+    0 0 40px #ff69b4,
+    0 0 70px #ff69b4;
+  animation: glow 2s infinite alternate;
+}
+
+h2 {
+  font-family: "Playfair Display", serif;
+  font-size: 42px;
+  margin: 25px 0;
+  text-align: center;
+  color: #fff;
+  text-shadow:
+    0 0 10px cyan,
+    0 0 25px #00e5ff;
+}
+
+/* СВІТІННЯ */
+
+@keyframes glow {
+  from {
+    text-shadow:
+      0 0 10px white,
+      0 0 20px pink,
+      0 0 35px deeppink;
+  }
+
+  to {
+    text-shadow:
+      0 0 20px white,
+      0 0 35px gold,
+      0 0 70px hotpink;
+  }
+}
+
+/* ПРИВІТАННЯ */
+
+.welcome {
+  width: 90%;
+  max-width: 1100px;
+  margin: 60px auto;
+  padding: 45px;
+  background: rgba(255, 255, 255, 0.12);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+  border-radius: 25px;
+  box-shadow: 0 0 25px rgba(255, 255, 255, 0.25);
+  text-align: center;
+}
+
+/* ВІРШ */
+
+.poem {
+  width: 90%;
+  max-width: 900px;
+  margin: 60px auto;
+  padding: 50px;
+  border-radius: 30px;
+  background: rgba(255, 255, 255, 0.1);
+  border: 3px solid rgba(255, 255, 255, 0.3);
+  box-shadow: 0 0 30px #ff99cc;
+  text-align: center;
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+}
+
+.poem p {
+  font-size: 22px;
+  font-family: "Playfair Display", serif;
+}
+
+/* ГАЛЕРЕЯ */
+
+.gallery {
+  width: 95%;
+  margin: auto;
+  padding: 50px 20px;
+}
+
+.gallery-container {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 20px;
+}
+
+/* КАРТКА ФОТО */
+
+.photo-card {
+  background: white;
+  border-radius: 20px;
+  overflow: hidden;
+  transition: 0.5s;
+  box-shadow: 0 0 15px rgba(255, 255, 255, 0.4);
+}
+
+/* ФОТО */
+
+.photo-card img {
+  width: 100%;
+  height: auto;
+  background-color: white;
+  display: block;
+  transition:
+    transform 0.6s,
+    filter 0.6s;
+}
+
+/* ПІДПИС */
+.photo-card p {
+  padding: 15px;
+  text-align: center;
+  color: #333;
+  font-weight: 600;
+  font-size: 17px;
+  line-height: 1.5;
+}
+
+/* HOVER КАРТКИ */
+
+.photo-card:hover {
+  transform: translateY(-12px);
+  box-shadow:
+    0 0 20px #00ffff,
+    0 0 40px #00ffff,
+    0 0 60px #00ffff;
+}
+
+/* HOVER ФОТО */
+
+.photo-card:hover img {
+  transform: scale(1.12) rotate(2deg);
+  filter: brightness(110%);
+}
+
+/* ПОБАЖАННЯ */
+
+.wish,
+.quote,
+.final {
+  width: 90%;
+  max-width: 1100px;
+  margin: 60px auto;
+  padding: 45px;
+  background: rgba(255, 255, 255, 0.12);
+  border-radius: 25px;
+  box-shadow: 0 0 25px rgba(255, 255, 255, 0.25);
+  text-align: center;
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+}
+
+/* FOOTER */
+
+footer {
+  margin-top: 80px;
+  padding: 40px;
+  text-align: center;
+  background: linear-gradient(135deg, #2f2f68, #111);
+  box-shadow: 0 0 30px black;
+}
+
+/* КНОПКА ВГОРУ */
+
+.back-to-top {
+  position: fixed;
+  right: 30px;
+  bottom: 30px;
+  width: 60px;
+  height: 60px;
+  background: #ff4da6;
+  color: white;
+  font-size: 28px;
+  text-decoration: none;
+  border-radius: 50%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  transition: 0.4s;
+  box-shadow: 0 0 20px #ff4da6;
+  z-index: 1000;
+  cursor: pointer;
+}
+
+.back-to-top:hover {
+  background: #00bfff;
+  transform: scale(1.2) rotate(360deg);
+  box-shadow:
+    0 0 20px cyan,
+    0 0 40px cyan,
+    0 0 60px cyan;
+}
+
+/* MEDIA */
+
+/* Планшети */
+@media (max-width: 900px) {
+  h1 {
+    font-size: 65px;
+  }
+  h2 {
+    font-size: 34px;
+  }
+  .poem p {
+    font-size: 20px;
+  }
+}
+
+/* Телефони */
+@media (max-width: 600px) {
+  h1 {
+    font-size: 48px;
+  }
+  h2 {
+    font-size: 28px;
+  }
+  .gallery-container {
+    grid-template-columns: 1fr;
+  }
+  .photo-card img {
+    height: auto;
+  }
+  .welcome,
+  .poem,
+  .wish,
+  .quote,
+  .final {
+    padding: 25px;
+  }
+
+  .back-to-top {
+    width: 50px;
+    height: 50px;
+    font-size: 22px;
+    right: 15px;
+    bottom: 15px;
+  }
+}
